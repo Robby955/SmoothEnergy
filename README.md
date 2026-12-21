@@ -15,7 +15,7 @@ E\bigl(X,(\log X)^2\bigr)
 \le \Psi\bigl(X,(\log X)^2\bigr)^3 X^{-3/46+\varepsilon}.
 $$
 
-For example, taking $\varepsilon=1/4600$ gives the [fixed saving $13/200$](StatementAudit.lean#L17). The theorem gives no explicit threshold for $X$.
+For example, taking $\varepsilon=1/4600$ gives a [fixed saving](StatementAudit.lean#L17) of $13/200$. The theorem gives no explicit threshold for $X$.
 
 [Harper, Matthiesen and Shparlinski](https://arxiv.org/abs/2612.05935) prove a saving of $\exp(-\delta\log X/\log\log X)$ over the elementary bound $\Psi(X,y)^3$ in a wider range. After Theorem 1.1 they discuss a fixed power saving at logarithmic cutoffs. The result here gives an explicit exponent at $y=(\log X)^2$. In terms of $X$, the upper bound is $X^{33/23+o(1)}$. The conjectured scale at this cutoff is $X^{1+o(1)}$.
 
