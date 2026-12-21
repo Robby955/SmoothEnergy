@@ -1,0 +1,11 @@
+'StatementAudit.log_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.thirteen_over_two_hundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+StatementAudit.log_squared (ε : ℝ) (h : 0 < ε) :
+  ∀ᶠ (X : ℝ) in atTop,
+    have S := {n ∈ Icc 1 ⌊X⌋₊ | ∀ (p : ℕ), Nat.Prime p → p ∣ n → ↑p ≤ Real.log X ^ 2};
+    ↑(#({z ∈ S ×ˢ S ×ˢ S ×ˢ S | z.1 + z.2.1 = z.2.2.1 + z.2.2.2})) ≤ ↑(#S) ^ 3 * X ^ (ε - 3 / 46)
+StatementAudit.thirteen_over_two_hundred :
+  ∀ᶠ (X : ℝ) in atTop,
+    have S := {n ∈ Icc 1 ⌊X⌋₊ | ∀ (p : ℕ), Nat.Prime p → p ∣ n → ↑p ≤ Real.log X ^ 2};
+    (∑ a ∈ S, ∑ b ∈ S, ∑ c ∈ S, ∑ d ∈ S, if a + b = c + d then 1 else 0) ≤ ↑(#S) ^ 3 * X ^ (-(13 / 200))

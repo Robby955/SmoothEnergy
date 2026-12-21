@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=6.17in,textheight=8.98in,centering]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[unicode,hidelinks,pdfauthor={Rob Sneiderman},pdftitle={A power saving for the additive energy of (log X)²-smooth numbers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\oo}{X^{o(1)}}
+\newcommand{\cy}{\mathcal S}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}\kern.2em #1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\title{\vspace{-1.5em}\Large\bfseries A power saving for the additive energy\\[3pt]of \(\boldsymbol{(\log X)^2}\)-smooth numbers}
+\author{\normalsize Rob Sneiderman}
+\date{\small Preprint \quad 20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S$ be the set of positive integers up to $X$ with no prime factor
+exceeding $(\log X)^2$. We prove that the number of ordered solutions
+of $a+b=c+d$ in $S^4$ is at most $|S|^3 X^{-3/46+o(1)}$.
+We count solutions modulo squarefree divisors $q$ of $d$, using a
+weighted incidence estimate over the prime factors of $q$. The quotient
+$d/q$ is still smooth. Keeping this condition leads to a recurrence
+for the energy at heights $X$ and $\sqrt X$ with the same prime cutoff.
+\end{abstract}
+
+\section{Introduction}
+For real $X,y\ge 2$, let $\cy(X,y)$ consist of the positive integers
+$n\le X$ all of whose prime divisors are at most $y$. Write
+$N=\Psi(X,y)=|\cy(X,y)|$ and
+\[
+ E(X,y)=\#\{(a,b,c,d)\in\cy(X,y)^4:a+b=c+d\}.
+\]
+Three entries determine the fourth, so $E(X,y)\le N^3$.
+Harper, Matthiesen and Shparlinski \cite[Theorem~1.1]{HMS} prove that
+for fixed $c>0$ and $K>1$, uniformly for $c\log X\le y\le(\log X)^K$,
+\[
+ E(X,y)\ll N^3\exp(-\delta\log X/\log\log X)
+\]
+for some $\delta=\delta(c,K)>0$. In the discussion following their
+theorem they suggest that a fixed power of $X$ should be saved at
+$y=(\log X)^K$. We give an explicit exponent at $K=2$.
+
+\begin{theorem}\label{th}
+For every $\varepsilon>0$ and all sufficiently large real $X$,
+\[
+ E(X,(\log X)^2)\le \Psi(X,(\log X)^2)^3 X^{-3/46+\varepsilon}.
+\]
+\end{theorem}
+
+Here $N=X^{1/2+o(1)}$, so the bound is $X^{33/23+o(1)}$.
+The expected order $N^2+N^4/X$ discussed in \cite[\S1.1]{HMS}
+is $X^{1+o(1)}$ in this case. The two terms in that expression
+are lower bounds up to constants, by counting diagonal solutions and
+by Cauchy--Schwarz on the sums $a+b$, respectively.
+
+For sufficiently large fixed $K$, Harper's restriction estimate
+\cite[Theorem~2]{H} gives $E(X,(\log X)^K)\ll N^4/X$.
+Majeed and Shparlinski \cite[Corollary~1.4]{MS} give a fourth-moment
+power saving for $K>12$. A qualitative saving at $K=2$ can also be
+deduced from a multilinear estimate of Bourgain~\cite{Bo}.
+We give that deduction in \S\ref{comparison} to distinguish it from
+the quantitative bound above.
+
+\paragraph{The argument.}
+Following \cite[\S1.3]{HMS}, we use divisors of one entry to
+constrain the other three. For a related use of smooth divisors see
+de la Bret\`eche and Drappeau~\cite{BD}.
+Outside the exceptions in \S\ref{reduce}, choose a squarefree divisor
+$q\mid d$ coprime to $a$ and a divisor $u\mid a$, both in
+$[\sqrt X,y\sqrt X]$. Put $v=a/u\le\sqrt X$. We first count
+solutions of $uv+b\equiv c\pmod q$.
+A sum over projections lets us apply the collision bound of
+Roche-Newton, Rudnev and Shkredov~\cite{RRS} one prime at a time.
+
+The congruence alone loses the condition that $(uv+b-c)/q$ is smooth.
+Within each pair of residue classes for $b,c$ we bound the fraction
+of pairs satisfying this extra condition by a fourth moment at the
+smaller height. The resulting powers of the two class sizes cancel
+those left by the projection estimate. After averaging over $q$ we get
+\begin{equation}\label{rec}
+ E(X,y)\le X^{43/30+o(1)}
+       +X^{11/8+o(1)} E(\sqrt X,y)^{1/12}
+       \qquad \bigl(y=(\log X)^{2+o(1)}\bigr).
+\end{equation}
+The exponent $33/23$ is the fixed point of $\beta\mapsto 11/8+\beta/24$.
+
+\section{Incidences modulo a squarefree integer}\label{inc}
+For a prime $p$, take $U,V\subseteq\F_p^\times$ and $B,C\subseteq\F_p$.
+Write $t=|U||V||B|$, $w=|C|$, and $M=\max(|U|,|V|,|B|)$.
+
+\begin{lemma}\label{prime}
+The number $I$ of solutions of $uv+b=c$ in $U\times V\times B\times C$
+satisfies
+\[
+ I\ll t^{3/4}w^{1/2}+tw/p .
+\]
+\end{lemma}
+\begin{proof}
+We can assume $tw>0$. Suppose first that $M>\sqrt t$. We have $I\le t$ and $MI\le tw$,
+since the variable in a largest input set is determined by the other
+three. Here we use $0\notin U\cup V$. Multiplication gives the claim.
+
+Suppose $M\le\sqrt t$. Let $r(x)$ count triples with $uv+b=x$.
+For odd $p$ and $t\le c_0p^2$ with a sufficiently small absolute $c_0$,
+Roche-Newton, Rudnev and Shkredov \cite[proof of Theorem~3, (3)--(4)]{RRS}
+use Rudnev's point-plane theorem~\cite{R} to obtain
+$\sum_x r(x)^2\ll t^{3/2}+Mt$. Now $I^2\le w\sum_x r(x)^2$.
+In the remaining range we have $p\ll\sqrt t$.
+Vinh's incidence bound~\cite{V} for the points $(v,c)$ and lines
+$Y=uX+b$ gives $I\ll tw/p+\sqrt{ptw}$, which suffices.
+\end{proof}
+
+Set
+\[
+ (e_1,e_2,e_3,e_4)=(1/4,1/4,1/4,1/2),\qquad r_i=(1-e_i)^{-1}.
+\]
+For nonnegative functions $f_i$ on $\F_p$, with $f_1(0)=f_2(0)=0$,
+Lemma~\ref{prime} implies
+\begin{equation}\label{weighted}
+ \sum_{uv+b=c} f_1(u)f_2(v)f_3(b)f_4(c)
+ \le L_p\bigg(\prod_i\norm{f_i}_{r_i}
+                  +p^{-1}\prod_i\norm{f_i}_1\bigg),
+ \quad L_p\ll (1+\log p)^4 ,
+\end{equation}
+where the norms use counting measure. Indeed, order the positive
+values of each $f$ in decreasing order. Group the ranks in $[2^j,2^{j+1})$,
+$j\ge0$, and on each group replace $f$ by the largest value $z$ there.
+For a group $A$, $z|A|^{1/r}\le\norm f_r$ for every $r\ge1$, since
+at least $2^j$ values are at least $z$. Apply the lemma to all choices
+of four groups and sum.
+
+For a finite set $H$ of integers let $\pi_lH$ denote its image modulo
+$l$, and for $s\ge0$ define
+\[
+ P_s(H;q)=\sum_{l\mid q}l^{-s}|\pi_lH|,\qquad
+ W_{e,s}(H;q,F)=|H|^{1-e}\bigl(FP_s(H;q)\bigr)^e .
+\]
+
+\begin{lemma}\label{tensor}
+Let $q$ be a positive squarefree integer. For $1\le i\le4$ let each residue class modulo
+$q$ contain at most $F_i$ elements of $H_i$. Assume all elements of
+$H_1,H_2$ are coprime to $q$. If $s_i\ge0$ and $\sum_i e_i s_i=1$,
+then for any $\delta>0$,
+\[
+ \#\{(u,v,b,c)\in H_1\times H_2\times H_3\times H_4:
+          uv+b\equiv c\pmod q\}
+ \ll_\delta q^\delta\prod_{i=1}^4 W_{e_i,s_i}(H_i;q,F_i).
+\]
+\end{lemma}
+\begin{proof}
+We prove the estimate with factor $\prod_{p\mid q}2L_p$ in place of
+the implicit constant times $q^\delta$. For $q=1$ each $F_i\ge|H_i|$,
+so the claim follows. Write $q=pm$ with $p$ prime and $p\nmid m$.
+
+For one coordinate omit the index $i$ and put $H_a=\{h\in H:h\equiv
+a\pmod p\}$. Each class modulo $m$ in $H_a$ has size at most $F$.
+With $P_a=P_s(H_a;m)$ and $P=P_s(H;q)$ we have
+\[
+ P_a\le P,\qquad
+ \sum_{a\in\F_p} P_a=\sum_{l\mid m}l^{-s}|\pi_{pl}H|\le p^s P.
+\]
+The identity follows from the Chinese remainder theorem. Put
+$w(a)=|H_a|^{1-e}(FP_a)^e$ and $W=W_{e,s}(H;q,F)$. Then
+\[
+ \norm w_{1/(1-e)}\le W,\qquad \norm w_1\le p^{se}W.
+\]
+The first bound follows by using $P_a\le P$ before summation, and
+the second by H\"older's inequality.
+
+For each solution modulo $p$ apply induction modulo $m$ within the
+four corresponding classes. Apply \eqref{weighted} to the four functions $w_i$.
+The factor $p^{-1}$ cancels against $p^{\sum_i s_i e_i}$.
+This proves the inductive step. Finally $2L_p\le p^\delta$ for all
+sufficiently large $p$, and each smaller prime occurs at most once.
+\end{proof}
+
+\section{Counting solutions in pairs of residue classes}\label{average}
+Throughout the proof of \eqref{rec}, take any sequence of real $X,y$
+with $X\to\infty$ and $\log y/\log\log X\to 2$. Write
+$S=\cy(X,y)$, $S_T=\cy(T,y)$ and $N_T=|S_T|$, allowing $T<1$
+with $S_T$ empty. The notation $A\lesssim B$ means
+$A\le X^{o(1)}B$, uniformly in the auxiliary parameters in the stated
+ranges. Put
+\[
+ Q=\sqrt X,\qquad
+ \M=\{q\in S_{Qy}:q\ge Q,\ q\text{ squarefree}\}.
+\]
+
+\paragraph{Sizes of smooth sets.}
+We will use
+\begin{equation}\label{sizes}
+ \sum_{n\in S} n^{-1/2}\lesssim 1,\qquad
+ N_T\lesssim\sqrt T\quad(1\le T\le X),\qquad
+ N=X^{1/2+o(1)} .
+\end{equation}
+Indeed, for fixed $0<\lambda<1/2$, Rankin's argument bounds the sum by
+\[
+ X^\lambda\prod_{p\le y}(1-p^{-1/2-\lambda})^{-1}
+ \le X^\lambda\exp\big(O_\lambda(y^{1/2-\lambda})\big).
+\]
+As $y^{1/2-\lambda}=o(\log X)$, the first bound follows by letting
+$\lambda$ decrease to zero, and the second is immediate.
+For the lower bound put $h=\lfloor\log X/\log y\rfloor$. Products
+of $h$ primes up to $y$ give $N\ge\pi(y)^h/h!$, since the primes
+can be ordered in at most $h!$ ways. Chebyshev's bound
+$\pi(y)\gg y/\log y$ gives $h\log\pi(y)=(1+o(1))\log X$ and
+$h\log h=(1/2+o(1))\log X$. This proves \eqref{sizes}.
+In particular $|\M|\lesssim X^{1/4}$.
+
+\paragraph{Averaging over divisors.}
+For $x\in S$ let $F_l(x)=|\{z\in S:z\equiv x\pmod l\}|$. For $q\in\M$
+define
+\[
+ D_q(x)=\max_{l\mid q}\frac{N}{\sqrt l\,F_l(x)},\qquad
+ T_q=\sum_{l\mid q}\sum_{x\in S}
+           F_q(x)\frac{N}{\sqrt l\,F_l(x)} .
+\]
+We have $D_q(x)\ge1$ by taking $l=1$.
+
+\begin{lemma}\label{av}
+One has $\sum_{q\in\M}T_q\lesssim X$.
+\end{lemma}
+\begin{proof}
+First replace $F_q(x)$ by $F_q(x)-1$. For fixed $l,x$,
+\[
+ \sum_{\substack{q\in\M\\l\mid q}}\bigl(F_q(x)-1\bigr)
+ \le \sum_{\substack{z\in S,\ z\ne x\\z\equiv x\pmod l}}\tau(|z-x|)
+ \lesssim F_l(x),
+\]
+where $\tau$ is the divisor function. Indeed, each $q$ divides
+the nonzero difference and $\max_{1\le n\le X}\tau(n)=X^{o(1)}$.
+The factor $F_l(x)$ cancels the denominator. Every such $l$ belongs
+to $S$ for large $X$, giving a total $\lesssim N^2\sum_{l\in S}l^{-1/2}
+\lesssim X$.
+
+For the deleted term use $\sum_{x\in S}1/F_l(x)=|\pi_l S|\le l$.
+Thus each $q$ contributes at most $N\sqrt{Qy}\,\tau(q)$.
+Summing over $\M$ gives $\lesssim X$ as well.
+\end{proof}
+
+\paragraph{The additive coordinates.}
+Fix $q\in\M$. Partition $S$ into blocks $P$ by rounding both $F_q(x)$
+and $D_q(x)$ upwards to powers of two, denoted by $F$ and $J$.
+There are $O((1+\log X)^2)$ blocks. Each is a union of complete
+$q$-classes of $S$, since $F_l(x)$ is constant on such a class
+for every $l\mid q$. In particular each occupied class in $P$
+has size greater than $F/2$. Also
+\[
+ |P|FJ\le4\sum_{x\in P}F_q(x)D_q(x)\le4T_q .
+\]
+If a class modulo $l\mid q$ meets $P$, it contains at least
+$N/(J\sqrt l)$ elements of $S$. Consequently
+\[
+ |\pi_lP|\le\min(l,J\sqrt l)\le J^{2/3}l^{2/3},
+ \qquad P_{2/3}(P;q)\le\tau(q)J^{2/3}.
+\]
+For $e=1/4$ or $1/2$ this yields
+\begin{equation}\label{cost}
+ W_{e,2/3}(P;q,F)
+ \lesssim |P|^{1-5e/3}(|P|FJ)^{2e/3} F^{e/3}
+ \ll N^{1-5e/3} T_q^{2e/3} F^{e/3}.
+\end{equation}
+
+For a finite set $H$ of integers denote its additive energy by
+$\mathcal E(H)$. We next record how much is gained by requiring
+the quotient to lie in a prescribed set $Z$.
+
+\begin{lemma}\label{lift}
+Let $B,C,Z$ be finite sets of integers with $B,C$ nonempty. Fix
+integers $q>0$ and $a$. If $m$ pairs $(b,c)\in B\times C$ satisfy
+$a+b=c+qz$ for some $z\in Z$, then
+\[
+ m^4\le |B|^3|C|^2\mathcal E(Z),\qquad
+ \frac{m}{|B||C|}\le
+ \left(\frac{\mathcal E(Z)}{|B||C|^2}\right)^{1/12}.
+\]
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz in $c$ gives
+\[
+ m^2\le |C|\#\{(b,b',z,z')\in B^2\times Z^2:b-b'=q(z-z')\}.
+\]
+Indeed $b,z$ recover $c$. If $r_H(h)$ counts representations of $h$
+as a difference in $H$, the count on the right is
+$\sum_h r_B(qh)r_Z(h)$. Its square is at most
+$\mathcal E(B)\mathcal E(Z)$ because $\sum_h r_H(h)^2=\mathcal E(H)$
+and $h\mapsto qh$ is injective. Use $\mathcal E(B)\le |B|^3$ for
+the first assertion and multiply by $m^8\le(|B||C|)^8$ for the second.
+\end{proof}
+
+\begin{lemma}\label{mainterm}
+For $q\in\M$ let $L(q)$ count tuples in $S_{Qy}\times S_Q\times S^2$
+satisfying
+\[
+ (uv,q)=1,\qquad uv+b=c+qz\quad\text{for some }z\in S_Q .
+\]
+Then
+\[
+ \sum_{q\in\M} L(q)\lesssim X^{11/8} E(Q,y)^{1/12}.
+\]
+\end{lemma}
+\begin{proof}
+Restrict $u,v$ to units modulo $q$, and $b,c$ to blocks with
+parameters $(F_b,J_b)$ and $(F_c,J_c)$ respectively.
+Let $I_q$ count the tuples in these blocks satisfying the congruence.
+Apply Lemma~\ref{tensor} with
+\[
+ (s_1,s_2,s_3,s_4)=(1,1,2/3,2/3).
+\]
+For each multiplicative coordinate $H$ we have $|H|\lesssim X^{1/4}$
+and $P_1(H;q)\le\tau(q)$. By spacing, no class contains more than
+$1+Qy/q\le 1+y$ elements. The two weights together are
+$\lesssim X^{3/8}$. Applying \eqref{cost} to the other two coordinates,
+we obtain the bound
+\begin{equation}\label{cong}
+ I_q\lesssim X^{3/8} N^{3/4} T_q^{1/2} F_b^{1/12}F_c^{1/6}
+\end{equation}
+The choice $s_3=s_4=2/3$ leaves the powers $e_3/3$ and $e_4/3$ of
+the widths, precisely the powers removed by Lemma~\ref{lift}.
+
+Fix $u,v$. Each compatible pair of occupied classes $B,C$ contributes
+all $|B||C|$ pairs to the congruence. Since $|B|>F_b/2$ and
+$|C|>F_c/2$, Lemma~\ref{lift} with $a=uv$ and $Z=S_Q$ bounds
+the fraction counted by $L(q)$ by
+\[
+ \frac{(8E(Q,y))^{1/12}}{F_b^{1/12}F_c^{1/6}} .
+\]
+This cancels the two width factors in \eqref{cong}. Summing over the
+blocks gives $L(q)\lesssim X^{3/4}T_q^{1/2} E(Q,y)^{1/12}$.
+By Lemma~\ref{av},
+$\sum_q T_q^{1/2}\le (|\M|\sum_q T_q)^{1/2}\lesssim X^{5/8}$.
+The result follows.
+\end{proof}
+
+\section{The recurrence and its iteration}\label{reduce}
+We prove \eqref{rec}. Put $E=E(X,y)$ and $G=X^{2/15}$.
+Discard solutions satisfying at least one of
+\begin{equation}\label{discard}
+ a\le Qy,\qquad d\le QG^3,\qquad (a,d)>G,\qquad
+ \text{or}\quad t^2\mid d\text{ for some }t>G .
+\end{equation}
+For any remaining solution write $d=t^2s$ with $s$ squarefree. Then
+$t\le G$ and $s/(s,a)\ge d/G^3>Q$. Multiply prime factors of
+$s/(s,a)$ until the product first reaches $Q$. This gives $q\in\M$
+dividing $d$ and coprime to $a$. Similarly choose $u\mid a$ with
+$Q\le u\le Qy$. Then $v=a/u$ and $z=d/q$ both belong to $S_Q$.
+Thus the remaining quadruples are counted by Lemma~\ref{mainterm}.
+Indeed, $u,v,b,c$ recover $a=uv$ and $d=uv+b-c$, so allowing all
+choices of $u,q$ gives an upper bound.
+
+The first condition in \eqref{discard} costs at most
+$N_{Qy}N^2\lesssim X^{5/4}$. For the last two conditions, sum over
+a smooth common divisor or a smooth square root. By \eqref{sizes}
+the total is at most
+\[
+ \sum_{\substack{g\in S\\g>G}}
+ \big(N_{X/g}^2N+N_{X/g^2}N^2\big)
+ \lesssim X^{3/2}G^{-1/2}\sum_{g\in S}g^{-1/2}
+ \lesssim X^{43/30}.
+\]
+Here one may choose $b$ freely in the first count and $a,b$ freely
+in the second.
+
+It remains to treat $d\in D=S_{QG^3}$. For any finite set $A$ write
+$f_A(\theta)=\sum_{n\in A}\exp(2\pi i n\theta)$, so that
+$\int_0^1|f_A|^4=\mathcal E(A)$. By orthogonality and H\"older,
+the number of such solutions is at most
+\[
+ \int_0^1 |f_S|^3|f_D|
+ \le E^{3/4}\mathcal E(D)^{1/4}
+ \le E^{3/4}|D|^{3/4}.
+\]
+If $E>16|D|^3$ this is less than $E/2$ and can be absorbed.
+Otherwise $E\le16|D|^3\lesssim X^{27/20}$, since $QG^3=X^{9/10}$.
+These estimates and Lemma~\ref{mainterm} prove \eqref{rec}.
+
+\begin{proof}[Proof of Theorem~\ref{th}]
+Define $\beta_0=3/2$ and $\beta_{n+1}=11/8+\beta_n/24$. Thus
+\[
+ \beta_n=\frac{33}{23}+\frac{3}{46}\,24^{-n}>\frac{43}{30}.
+\]
+For each fixed $n$, we claim $E(X,y)\le X^{\beta_n+o(1)}$ along
+every sequence with $\log y/\log\log X\to2$. For $n=0$ this follows
+from $E\le N^3$ and \eqref{sizes}. Since
+$\log\log\sqrt X=\log\log X-\log2$, the same sequence of cutoffs
+is admissible at height $\sqrt X$. Applying the induction hypothesis
+there gives \eqref{rec} with second term
+$X^{11/8+\beta_n/24+o(1)}$, proving the claim.
+Take $y=(\log X)^2$ and fix $n$ so that
+$(3/46)24^{-n}<\varepsilon/2$. Dividing by
+$N^3=X^{3/2+o(1)}$ proves the theorem.
+\end{proof}
+
+\section{Comparison with a multilinear estimate}\label{comparison}
+We explain why a saving of some fixed power at $y=(\log X)^2$
+can also be obtained from Bourgain's theorem on products modulo
+an arbitrary integer~\cite{Bo}. This argument does not enter the
+proof of Theorem~\ref{th}.
+
+Use the form stated by Bourgain and Garaev \cite[Lemma~1]{BG}
+with $\gamma=1/4$. It supplies an integer $k\ge1$ and $\eta,\kappa>0$ such that for
+sets $A_1,\ldots,A_k$ of residues modulo $n$ with
+$|A_i|>n^{1/4}$ and
+\[
+ \max_r |\{a\in A_i:a\equiv r\pmod l\}| < l^{-1/4}|A_i|
+ \qquad(l\mid n,\ l>n^\eta),
+\]
+the average of $\exp(2\pi i h a_1\cdots a_k/n)$ over their product
+is $O(n^{-\kappa})$ for $(h,n)=1$. We may decrease $\eta$ below one.
+Also $k\ge2$, since the initial $\lfloor\sqrt n\rfloor$ residues
+for prime $n$ and $h=1$ rule out $k=1$.
+
+Set $R=X^{1/k}$, $A=S_{Ry}$, $M=|A|=R^{1/2+o(1)}$ by \eqref{sizes}
+at height $Ry$. Every $a\in S$ is a product of $k$ members of $A$.
+Take divisors in $[R,Ry]$ successively while the remainder exceeds
+$R$, stopping after at most $k-1$ divisions, and pad with ones.
+For $d>R$ choose $q\mid d$ in $[R,Ry]$ by the same rule.
+Sum the count of $a_1\cdots a_k+b\equiv c\pmod q$ in $A^k\times S^2$
+over all $y$-smooth $q$ in this interval, including nonsquarefree ones.
+The tuple determines $a=\prod_i a_i$ and $d=a+b-c$.
+
+For a class modulo $l$ we have, uniformly for $T\in\{Ry,X\}$ and
+$l\le Ry$,
+\begin{equation}\label{friableclass}
+ |\{m\in S_T:m\equiv r\pmod l\}|\le1+N_{Ty/l}
+ \lesssim N_T l^{-1/2}.
+\end{equation}
+We use Friedlander's divisor argument \cite{F} as in Harper
+\cite[\S2.1, Smooth Numbers Result~3]{H}. Divide $m,r,l$ by
+$(r,l)$, obtaining a reduced class modulo $l'$. There is at most
+one reduced integer below $l'/y$. For each other one choose a divisor
+in $[l'/y,l']$ by multiplying prime factors, starting at $1$. The cofactor is at most
+$Ty/l$ and is a unit modulo $l'$, hence determines that divisor in
+$[1,l']$. This proves the first inequality. The second follows from
+\eqref{sizes} (here $Ty\le Xy$, and the same Rankin bound holds up
+to $Xy$).
+
+Let $n\mid q$, $n\ge\sqrt q\ge X^{1/(2k)}$. For residues $r\bmod n$ let $c_r$
+count the members of $A$ in class $r$. The distribution of a uniform
+element of $A$ modulo $n$ is a mixture of uniform distributions on
+$A_j=\{r:c_r\ge j\}$, $1\le j\le M$, with weights $|A_j|/M$,
+omitting empty sets. Choose $0<b_0<\eta/4$. Levels with
+$j|A_j|<Mn^{-b_0}$ have total weight at most
+$n^{-b_0}(1+\log M)$. On each remaining level \eqref{friableclass}
+bounds the proportion in any class modulo $l\mid n$, $l>n^\eta$, by
+\[
+ \frac{M l^{-1/2}\oo}{j|A_j|}
+ \le n^{b_0}l^{-1/2}\oo<l^{-1/4}
+\]
+for large $X$. Taking $l=n$ gives the size condition. Applying
+Bourgain's estimate on retained levels and bounding the other tuples
+trivially, we obtain
+\[
+ \left|\frac1{M^k}\sum_{a_1,\ldots,a_k\in A}
+       \exp(2\pi i h a_1\cdots a_k/n)\right|
+ \lesssim n^{-\sigma},\qquad
+ \sigma=\min(\kappa,b_0),\quad (h,n)=1.
+\]
+
+Write $P(\theta)$ for the mean of $\exp(2\pi i\theta a_1\cdots a_k)$
+on $A^k$. By orthogonality the proportion of tuples satisfying the
+congruence is at most $q^{-1}\sum_{h\bmod q}|P(h/q)|\,|f_S(h/q)/N|^2$.
+Group by $n=q/(h,q)$, including $n=1$ for $h=0$. Within a group
+the squared Fourier factors sum to at most
+\[
+ \sum_{j\bmod n}|f_S(j/n)/N|^2
+ =\frac{n}{N^2}\#\{(b,c)\in S^2:b\equiv c\pmod n\}
+ \lesssim n^{1/2}
+\]
+by \eqref{friableclass}. For $n<\sqrt q$ use $|P|\le1$. For
+$n\ge\sqrt q$ the reduced numerator is a unit, so $|P|\lesssim n^{-\sigma}$. Summing over $\tau(q)=\oo$ groups gives a proportion
+$\lesssim q^{-3/4}+q^{-1/2-\sigma/2}$. There are $\lesssim R^{1/2}$
+choices of $q$, and each box has size $M^kN^2=N^3\oo$.
+Adding at most $N_R N^2$ solutions for $d\le R$ gives
+\[
+ E(X,y)/N^3\lesssim R^{-1/4}+R^{-\sigma/2}+X^{-(1-1/k)/2}.
+\]
+This gives a fixed power saving depending on the multilinear parameters.
+
+\paragraph{Formal verification.}
+The \href{https://github.com/Robby955/SmoothEnergy}{companion Lean~4 development} proves Theorem~\ref{th} from Mathlib.
+The declaration \texttt{SmoothEnergy.Tree.Rise.square\_log} expands the
+prime cutoff and counts ordered quadruples. Its proof derives the
+prime-field estimate by polynomial interpolation, using the line
+configuration of de Zeeuw \cite[Lemma~2.1]{dZ}. The formal proof uses
+Lemma~\ref{tensor} at $(1,1,2/3,2/3)$, takes moduli at scale $X^\rho$
+with $\rho<1/2$ and uses a preliminary saving
+of $1/18$ for the short fourth coordinate. The proof above takes
+$\rho=1/2$ and absorbs that term directly. The comparison in
+\S\ref{comparison} is separate from the formalization.
+
+\paragraph{Use of AI.}
+OpenAI Codex was used to develop the argument, write the Lean proofs,
+search the literature and draft the manuscript.
+
+\begin{thebibliography}{10}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{Bo} J. Bourgain, The sum-product theorem in $\mathbb Z_q$ with
+$q$ arbitrary, \emph{J. Anal. Math.} \textbf{106} (2008), 1--93.
+\doi{10.1007/s11854-008-0044-2}.
+\bibitem{BG} J. Bourgain and M. Z. Garaev, Kloosterman sums in residue rings,
+\emph{Acta Arith.} \textbf{164} (2014), 43--64. \arx{1309.1124}.
+\bibitem{BD} R. de la Bret\`eche and S. Drappeau, Niveau de r\'epartition des
+polyn\^omes quadratiques et crible majorant pour les entiers friables,
+\emph{J. Eur. Math. Soc.} \textbf{22} (2020), 1577--1624.
+\doi{10.4171/JEMS/951}.
+\bibitem{F} J. B. Friedlander, Integers without large prime factors, II,
+\emph{Acta Arith.} \textbf{39} (1981), 53--57.
+\doi{10.4064/aa-39-1-53-57}.
+\bibitem{H} A. J. Harper, Minor arcs, mean values, and restriction theory
+for exponential sums over smooth numbers,
+\emph{Compos. Math.} \textbf{152} (2016), 1121--1158.
+\arx{1408.1662}.
+\bibitem{HMS} A. J. Harper, L. Matthiesen and I. E. Shparlinski,
+Bounding the additive energy of smooth numbers, preprint (2026).
+\arx{2612.05935}.
+\bibitem{MS} F. Majeed and I. E. Shparlinski, Mean value theorems with
+smooth numbers, \emph{J. Math. Anal. Appl.} \textbf{556} (2026), 130218.
+\arx{2506.22192}.
+\bibitem{RRS} O. Roche-Newton, M. Rudnev and I. D. Shkredov,
+New sum-product type estimates over finite fields,
+\emph{Adv. Math.} \textbf{293} (2016), 589--605. \arx{1408.0542}.
+\bibitem{R} M. Rudnev, On the number of incidences between points and
+planes in three dimensions, \emph{Combinatorica} \textbf{38} (2018),
+219--254. \arx{1407.0426}.
+\bibitem{V} L. A. Vinh, The Szemer\'edi--Trotter type theorem and the
+sum-product estimate in finite fields, \emph{European J. Combin.}
+\textbf{32} (2011), 1177--1181. \arx{0711.4427}.
+\bibitem{dZ} F. de Zeeuw, A short proof of Rudnev's point-plane
+incidence bound, preprint (2016). \arx{1612.02719}.
+\end{thebibliography}
+\end{document}

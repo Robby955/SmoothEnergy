@@ -1,0 +1,33 @@
+{
+  "lean": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "mathlib": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6",
+  "warnings_as_errors": true,
+  "dependencies": "Pinned library objects reused",
+  "modules": [
+    {
+      "module": "SmoothEnergy",
+      "source_sha256": "db1c44473d3766f11d69d6e8192beb1e55aa1ff5a0100df589562662e96f84d7",
+      "object_sha256": "b826e701d5b5c3d7971bc25ac72750a5b889dd02c9035621c34ca9ed2a2a1201",
+      "compile_exit": 0,
+      "axiom_reports": 54,
+      "replay_command": "lake env leanchecker -v SmoothEnergy",
+      "replay_output": "replaying SmoothEnergy",
+      "replay_exit": 0
+    },
+    {
+      "module": "StatementAudit",
+      "source_sha256": "163159183929fff04a548d1d6790940fa3e75920a6149ddb6c44760449cc2cb9",
+      "object_sha256": "0855d730feb29cd9e2f1aac93df3ce8909966b7761b4dbbfd1233c42fa4b4209",
+      "compile_exit": 0,
+      "axiom_reports": 3,
+      "replay_command": "lake env leanchecker -v StatementAudit",
+      "replay_output": "replaying StatementAudit",
+      "replay_exit": 0
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the theorem and this repository for the formalization."
+title: "SmoothEnergy"
+type: software
+authors:
+  - family-names: Sneiderman
+    given-names: Rob
+version: "0.1.0"
+date-released: 2026-12-20
+repository-code: https://github.com/Robby955/SmoothEnergy
+keywords:
+  - analytic number theory
+  - smooth numbers
+  - additive energy
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "A power saving for the additive energy of (log X)²-smooth numbers"
+  authors:
+    - family-names: Sneiderman
+      given-names: Rob
+  year: 2026
+  notes: "Preprint"
+  url: https://github.com/Robby955/SmoothEnergy/blob/main/paper/SmoothEnergy.pdf

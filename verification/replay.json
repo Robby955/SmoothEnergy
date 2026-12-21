@@ -1,0 +1,75 @@
+{
+  "export_sha256": "ad2ee8045ca8133779e2181398082dc9cff318842b2d1a60fa177dbc95b3a739",
+  "export_bytes": 171166431,
+  "exporter_sha256": "86ac903a8d040bc79a3a59ee4816e0a0a961f7f864100f1a8e154820297e756a",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+      "version": "4.34.0-rc2"
+    }
+  },
+  "theorem_records": 21811,
+  "root_type_and_value_ids": {
+    "SmoothEnergy.Tree.Rise.mathlib_square_log": [
+      2978698,
+      2979527
+    ],
+    "SmoothEnergy.Tree.Rise.square_log": [
+      2979760,
+      2980129
+    ],
+    "StatementAudit.log_squared": [
+      2979760,
+      2980134
+    ],
+    "StatementAudit.thirteen_over_two_hundred": [
+      2980651,
+      2981458
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checks": {
+    "lean4lean": {
+      "sha256": "56c5b750b637f92d2d3545c620c09a3ec3bc466d4ec5dc0704d487d64dde8b13",
+      "exit": 0,
+      "message": "checked 29566 declarations"
+    },
+    "nanoda_bin": {
+      "sha256": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+      "exit": 0,
+      "message": ""
+    },
+    "leanchecker": {
+      "sha256": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+      "exit": 0,
+      "message": "Lean default kernel accepts the solution"
+    }
+  },
+  "source_sha256": {
+    "SmoothEnergy.lean": "db1c44473d3766f11d69d6e8192beb1e55aa1ff5a0100df589562662e96f84d7",
+    "StatementAudit.lean": "163159183929fff04a548d1d6790940fa3e75920a6149ddb6c44760449cc2cb9"
+  },
+  "negative_control": {
+    "root": "SmoothEnergy.Tree.Rise.square_log",
+    "original": "ad2ee8045ca8133779e2181398082dc9cff318842b2d1a60fa177dbc95b3a739",
+    "modified": "3b606446b08c6160bbe1e9910a2bdcf534fc51866018856f6b2d3c74fa9b28ec",
+    "change": "Replaced the proof term with its type for this theorem only.",
+    "exit_codes": {
+      "lean4lean": 1,
+      "nanoda_bin": 101,
+      "leanchecker": 1
+    }
+  },
+  "replayed_utc": "2026-12-21T01:45:50.390642+00:00"
+}
